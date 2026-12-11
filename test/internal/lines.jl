@@ -106,9 +106,9 @@ end
             @test lines.suppress_vertical_lines_at_column_labels == false
         end
 
-        # == Excel and Word Back Ends ======================================================
+        # == Excel, Word, and ODS Back Ends ================================================
 
-        for tf in (ExcelTableFormat(), DocxTableFormat())
+        for tf in (ExcelTableFormat(), DocxTableFormat(), OdsTableFormat())
             lines = PrettyTables.TableLines(tf, td)
             @test lines.horizontal_line_before_column_labels == true
             @test !(1 ∈ lines.horizontal_lines_at_column_labels)
@@ -118,6 +118,7 @@ end
         for tf in (
             ExcelTableFormat(; horizontal_line_between_column_labels = true),
             DocxTableFormat(; horizontal_line_between_column_labels = true),
+            OdsTableFormat(; horizontal_line_between_column_labels = true),
         )
             lines = PrettyTables.TableLines(tf, td)
 
@@ -486,6 +487,11 @@ end
             tf = DocxTableFormat(; horizontal_line_between_column_labels = false)
 
             @test lline(tf, :column_labels, 1) == :none
+
+            tf = OdsTableFormat(; horizontal_line_between_column_labels = true)
+
+            @test lline(tf, :column_labels, 1) == :header_line
+            @test lline(tf, :column_labels, 2) == :none
         end
     end
 
@@ -586,6 +592,7 @@ end
                 TypstTableFormat(),
                 ExcelTableFormat(),
                 DocxTableFormat(),
+                OdsTableFormat(),
             )
                 @test vline(tf, td, :row_number) == :center_line
                 @test vline(tf, td, :data, 1) == :center_line

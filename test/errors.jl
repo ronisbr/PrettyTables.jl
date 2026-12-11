@@ -74,7 +74,7 @@ end
 end
 
 @testset "Invalid Back End" begin
-    @test_throws "Invalid back end `:foo`. The available back ends are `:auto`, `:text`, `:markdown`, `:html`, `:latex`, `:typst`, `:excel`, and `:docx`." pretty_table(
+    @test_throws "Invalid back end `:foo`. The available back ends are `:auto`, `:text`, `:markdown`, `:html`, `:latex`, `:typst`, `:excel`, `:docx`, and `:ods`." pretty_table(
         String, [1 2]; backend = :foo
     )
 end
@@ -98,6 +98,10 @@ end
 
     @test_throws "The keyword `line_break` is not supported by the Word back end." pretty_table(
         W.Table, [1 2]; line_break = true
+    )
+
+    @test_throws "The keyword `line_break` is not supported by the ODS back end." pretty_table(
+        ODSFile, [1 2]; line_break = true
     )
 end
 
@@ -226,6 +230,12 @@ end
         W.Table,
         data;
         style = DocxTableStyle(; first_line_column_label = [["bold" => "true"]]),
+    )
+
+    @test_throws msg pretty_table(
+        ODSFile,
+        data;
+        style = OdsTableStyle(; first_line_column_label = [["bold" => "true"]]),
     )
 end
 
