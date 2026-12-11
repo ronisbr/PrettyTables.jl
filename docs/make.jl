@@ -53,6 +53,9 @@ makedocs(
                 "Examples"            => "man/docx/docx_examples.md",
             ],
         ],
+        "Developer Guide"             => Any[
+            "Creating a Back End"     => "man/developer/backend_guide.md",
+        ],
         "Library"                     => "lib/library.md",
     ],
 )
