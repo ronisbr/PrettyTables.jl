@@ -9,7 +9,7 @@ export AbstractHighlighter, EmptyCells, MultiColumn, MergeCells, PrettyTable
 # Tuple that defines a footnote.
 const FootnoteTuple = Tuple{Symbol, Int, Int}
 
-# Widths of the data columns in the Excel and Word back ends. A scalar applies to all
+# Widths of the data columns in the Excel, Word, and ODS back ends. A scalar applies to all
 # columns, whereas a vector contains one width per column.
 const DataColumnWidths = Union{Real, AbstractVector{<:Real}}
 
@@ -30,7 +30,8 @@ axes (e.g., an `OffsetArray`).
 
 The subtypes are the general [`Highlighter`](@ref), which can be used with every back end,
 and the back end highlighters `TextHighlighter`, `HtmlHighlighter`, `LatexHighlighter`,
-`MarkdownHighlighter`, `TypstHighlighter`, `ExcelHighlighter`, and `DocxHighlighter`.
+`MarkdownHighlighter`, `TypstHighlighter`, `ExcelHighlighter`, `DocxHighlighter`, and
+`OdsHighlighter`.
 """
 abstract type AbstractHighlighter end
 

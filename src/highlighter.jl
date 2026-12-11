@@ -57,8 +57,8 @@ keyword constructor also accepts the keywords of `Crayon` (`bold`, `faint`, `ita
 
 Each back end converts this highlighter to its native highlighter once per printed table,
 converting the face with [`html_decoration`](@ref), [`latex_decoration`](@ref),
-[`markdown_decoration`](@ref), [`typst_decoration`](@ref), [`excel_decoration`](@ref), or
-[`docx_decoration`](@ref).
+[`markdown_decoration`](@ref), [`typst_decoration`](@ref), [`excel_decoration`](@ref),
+[`docx_decoration`](@ref), or [`ods_decoration`](@ref).
 The text back end renders the face using its escape sequence.
 
 # Examples
@@ -143,6 +143,7 @@ end
     _typst__native_highlighter(h::Highlighter) -> TypstHighlighter
     _excel__native_highlighter(h::Highlighter) -> ExcelHighlighter
     _docx__native_highlighter(h::Highlighter) -> DocxHighlighter
+    _ods__native_highlighter(h::Highlighter) -> OdsHighlighter
 
 Convert the general highlighter `h` to the native highlighter of a back end. If `h` uses the
 default decoration function, its face is converted to the native decoration. Otherwise, the
@@ -163,6 +164,8 @@ _excel__native_highlighter(h::Highlighter) =
     _native_highlighter(ExcelHighlighter, excel_decoration, _excel__decoration, h)
 _docx__native_highlighter(h::Highlighter) =
     _native_highlighter(DocxHighlighter, docx_decoration, _docx__decoration, h)
+_ods__native_highlighter(h::Highlighter) =
+    _native_highlighter(OdsHighlighter, ods_decoration, _ods__decoration, h)
 
 """
     _native_highlighter(::Type{T}, decoration::Function, dynamic_decoration::Function, h::Highlighter) -> T
@@ -187,6 +190,7 @@ end
     _typst__native_highlighters(highlighters::Vector{AbstractHighlighter}) -> Vector{AbstractHighlighter}
     _excel__native_highlighters(highlighters::Vector{AbstractHighlighter}) -> Vector{AbstractHighlighter}
     _docx__native_highlighters(highlighters::Vector{AbstractHighlighter}) -> Vector{AbstractHighlighter}
+    _ods__native_highlighters(highlighters::Vector{AbstractHighlighter}) -> Vector{AbstractHighlighter}
 
 Convert every general highlighter in `highlighters` to the native highlighter of the back
 end (see `_native_highlighters`).
@@ -205,3 +209,5 @@ _excel__native_highlighters(hs::Vector{AbstractHighlighter}) =
     _native_highlighters(_excel__native_highlighter, hs)
 _docx__native_highlighters(hs::Vector{AbstractHighlighter}) =
     _native_highlighters(_docx__native_highlighter, hs)
+_ods__native_highlighters(hs::Vector{AbstractHighlighter}) =
+    _native_highlighters(_ods__native_highlighter, hs)

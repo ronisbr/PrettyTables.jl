@@ -7,7 +7,7 @@
 export pretty_table
 
 # Back ends that can be selected using the keyword `backend`.
-const _AVAILABLE_BACKENDS = (:text, :markdown, :html, :latex, :typst, :excel, :docx)
+const _AVAILABLE_BACKENDS = (:text, :markdown, :html, :latex, :typst, :excel, :docx, :ods)
 
 # NOTE: The wrappers of `pretty_table` call it through `Base.inferencebarrier`. Otherwise, the
 # compilation of each wrapper would infer the entire chain of keyword methods again for each
@@ -593,8 +593,8 @@ Base.@constprop :none Base.@nospecializeinfer function _pretty_table(
     !isnothing(ptd) && push!(ptd, data)
 
     try
-        # Call the printing backend. Notice that only the Excel and Word back ends return an
-        # object. The other ones return `nothing`.
+        # Call the printing backend. Notice that only the Excel, Word, and ODS back ends
+        # return an object. The other ones return `nothing`.
         return _printing_backend(Val(backend), pspec; is_stdout, kwargs...)
     finally
         !isnothing(ptd) && pop!(ptd)
@@ -794,6 +794,13 @@ function _printing_backend(::Val{:docx}, pspec::PrintingSpec; is_stdout::Bool, k
     return _docx__print(pspec; nt...)
 end
 
+function _printing_backend(::Val{:ods}, pspec::PrintingSpec; is_stdout::Bool, kwargs...)
+    nt = _resolve_generic_configurations(
+        values(kwargs), _ods__table_format, _ods__table_style
+    )
+    return _ods__print(pspec; nt...)
+end
+
 function _printing_backend(
     ::Val{:markdown}, pspec::PrintingSpec; is_stdout::Bool, kwargs...
 )
@@ -828,6 +835,7 @@ export pretty_table_text_backend
 export pretty_table_typst_backend
 export pretty_table_excel_backend
 export pretty_table_docx_backend
+export pretty_table_ods_backend
 
 function pretty_table_text_backend(args...; kwargs...)
     return pretty_table(args...; backend = :text, kwargs...)
@@ -855,4 +863,8 @@ end
 
 function pretty_table_docx_backend(args...; kwargs...)
     return pretty_table(args...; backend = :docx, kwargs...)
+end
+
+function pretty_table_ods_backend(args...; kwargs...)
+    return pretty_table(args...; backend = :ods, kwargs...)
 end
