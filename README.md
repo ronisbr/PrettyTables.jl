@@ -9,7 +9,8 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.10015722-DB2777?style=flat-square&logo=doi&logoColor=white&labelColor=475569)](https://zenodo.org/doi/10.5281/zenodo.10015722)
 
 **PrettyTables.jl** prints data in formatted tables using different back ends: text,
-HTML, LaTeX, Markdown, Typst, Excel (with XLSX.jl), and Word (with WriteDocx.jl). It was
+HTML, LaTeX, Markdown, Typst, Excel (with XLSX.jl), Word (with WriteDocx.jl), and
+OpenDocument spreadsheets (with OpenDocumentSpreadsheets.jl). It was
 originally inspired by the functionality provided by
 [ASCII Tables](https://ozh.github.io/ascii-tables/).
 
