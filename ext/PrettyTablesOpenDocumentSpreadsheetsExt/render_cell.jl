@@ -82,8 +82,8 @@ end
         renderer::Union{Val{:print}, Val{:show}}
     ) -> String
 
-Convert `cell` to a `String` using `renderer` and the IO `context`. Notice that this function
-must not be called directly; use [`_ods__render_cell`](@ref) instead.
+Convert `cell` to a `String` using `renderer` and the IO `context`. Notice that this
+function must not be called directly; use [`_ods__render_cell`](@ref) instead.
 """
 function _ods__cell_to_str(cell::Any, context::RenderContext, ::Val{:print})
     return _sprint_with_context(print, context, cell)

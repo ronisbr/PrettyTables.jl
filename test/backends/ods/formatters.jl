@@ -111,11 +111,11 @@
 
     @testset "Formats Survive the Value Assignment" verbose = true begin
         # Assigning an `Int64` or `Float64` value to a cell resets its number format to
-        # "General" unless OpenDocumentSpreadsheets.jl considers the current format float-like (e.g. "0.00").
-        # Hence, the formatters must be applied only after the rendered cell is assigned to
-        # the sheet (see issue #318). This regression requires numeric data cells together
-        # with integer-like formats because string cells never reset the format and
-        # float-like formats survive the assignment.
+        # "General" unless OpenDocumentSpreadsheets.jl considers the current format
+        # float-like (e.g. "0.00"). Hence, the formatters must be applied only after the
+        # rendered cell is assigned to the sheet (see issue #318). This regression requires
+        # numeric data cells together with integer-like formats because string cells never
+        # reset the format and float-like formats survive the assignment.
         matrix = Any[
             1000000.3 5
             2000000.5 10
@@ -260,8 +260,7 @@
         )
 
         @test ODS.getFormat(result[1], "A2").format["numFmt"]["formatCode"] == "m/d/yyyy"
-        @test ODS.getFormat(result[1], "B2").format["numFmt"]["formatCode"] ==
-            "d mmmm yyyy"
+        @test ODS.getFormat(result[1], "B2").format["numFmt"]["formatCode"] == "d mmmm yyyy"
         @test ODS.getFormat(result[1], "C2").format["numFmt"]["formatCode"] == "hh:mm"
         @test ODS.getFormat(result[1], "D2").format["numFmt"]["formatCode"] ==
             "yyyy-mm-dd\"T\"hh:mm:ss"

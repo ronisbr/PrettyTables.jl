@@ -60,7 +60,7 @@ function _ods__write_table_core!(
 
     anchor_cell                = opts.anchor_cell
     data_column_widths         = opts.data_column_widths
-    ods_formatters           = opts.ods_formatters
+    ods_formatters             = opts.ods_formatters
     highlighters               = _ods__native_highlighters(opts.highlighters)
     maximum_data_column_widths = opts.maximum_data_column_widths
     minimum_data_column_widths = opts.minimum_data_column_widths
@@ -79,10 +79,7 @@ function _ods__write_table_core!(
     num_printed_data_cols = _number_of_printed_data_columns(table_data)
 
     _check_column_label_styles(
-        style.first_line_column_label,
-        style.column_label,
-        Vector{Vector{OdsPair}},
-        num_cols,
+        style.first_line_column_label, style.column_label, Vector{Vector{OdsPair}}, num_cols
     )
 
     num_leading_columns =
@@ -219,8 +216,8 @@ function _ods__write_table_core!(
                 # The line above the row is its top border if it is the first row of the
                 # ruled area or a row group label, since the label does not end the data
                 # section. Otherwise, the line above the row is the bottom border of the row
-                # above it. Notice that the row index is only used if the row above is a data
-                # row, in which case it is the row before this one.
+                # above it. Notice that the row index is only used if the row above is a
+                # data row, in which case it is the row before this one.
                 if (prev_rs == :table_header) || (rs == :row_group_label)
                     role = _horizontal_line_after_row(
                         lines, table_data, prev_rs, rs, ps.i - 1
@@ -241,12 +238,11 @@ function _ods__write_table_core!(
                     )
                 end
 
-                # The vertical line at the left edge of the table. Notice that the one at the
-                # right edge is the right border of the last cell of the row, which was set
-                # when the cell was created.
-                lines.vertical_line_at_beginning && ODS.setBorder(
-                    sheet, row_abs, first(all_cols); left = borders.left_line
-                )
+                # The vertical line at the left edge of the table. Notice that the one at
+                # the right edge is the right border of the last cell of the row, which was
+                # set when the cell was created.
+                lines.vertical_line_at_beginning &&
+                    ODS.setBorder(sheet, row_abs, first(all_cols); left = borders.left_line)
             end
 
             prev_rs = rs
@@ -515,8 +511,8 @@ function _ods__write_table_core!(
         # == Vertical Lines ================================================================
 
         # The vertical line after a cell is its right border. Notice that the merged column
-        # labels were handled above because their span is required, and that the cells of the
-        # table header and footer have no borders.
+        # labels were handled above because their span is required, and that the cells of
+        # the table header and footer have no borders.
         vline_role = if (action == :column_label) && (cell isa MergeCells)
             :none
         else
@@ -548,8 +544,7 @@ function _ods__write_table_core!(
             maximum_data_column_widths,
         )
 
-        col_width > 0 &&
-            ODS.setColumnWidth(sheet, i + anchor_col_offset; width = col_width)
+        col_width > 0 && ODS.setColumnWidth(sheet, i + anchor_col_offset; width = col_width)
     end
 
     # Set final row heights.

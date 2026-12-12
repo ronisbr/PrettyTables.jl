@@ -42,9 +42,7 @@
     end
 
     @testset "Row Group Labels" begin
-        result = pretty_table(
-            ODSFile, [1 2 3; 4 5 6]; row_group_labels = [2 => "Group"]
-        )
+        result = pretty_table(ODSFile, [1 2 3; 4 5 6]; row_group_labels = [2 => "Group"])
 
         sheet = result[1]
 

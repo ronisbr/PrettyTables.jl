@@ -149,7 +149,7 @@
                 Dict("style" => "medium", "rgb" => "FF000000")
         end
 
-        # With row labels, column A holds the stubhead-label cells instead. Same expectation.
+        # With row labels, column A holds the stubhead-label cells. Same expectation.
         g = pretty_table(
             data;
             column_labels,

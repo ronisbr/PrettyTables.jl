@@ -92,9 +92,7 @@ end
     result = pretty_table(
         ODSFile,
         [1 2; 3 4];
-        highlighters = [
-            OdsHighlighter((data, i, j) -> data[i, j] > 2, ["color" => "red"])
-        ],
+        highlighters = [OdsHighlighter((data, i, j) -> data[i, j] > 2, ["color" => "red"])],
         style = OdsTableStyle(; data_cell = ["italic" => "true"]),
     )
 

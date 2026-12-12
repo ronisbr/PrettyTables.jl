@@ -31,9 +31,7 @@
     # == Line Presence =====================================================================
 
     result = pretty_table(
-        ODSFile,
-        matrix;
-        table_format = TableFormat(; horizontal_line_at_beginning = false),
+        ODSFile, matrix; table_format = TableFormat(; horizontal_line_at_beginning = false)
     )
 
     @test ODS.getBorder(result[1], "A1").border["top"] === nothing

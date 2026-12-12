@@ -96,7 +96,7 @@
             Dict("style" => "thick", "rgb" => "FF000000")
     end
 
-    # == No Vertical Lines with Row Group Borders =============================================
+    # == No Vertical Lines with Row Group Borders ==========================================
 
     @testset "No Vertical Lines with Row Group Borders" verbose = true begin
         result = pretty_table(
@@ -216,7 +216,7 @@
             Dict("style" => "thin", "rgb" => "FF000000")
     end
 
-    # == Horizontal Lines at Data Rows ========================================================
+    # == Horizontal Lines at Data Rows =====================================================
 
     @testset "Horizontal Lines at Data Rows" verbose = true begin
         @testset "Vector of Rows" verbose = true begin
@@ -344,8 +344,9 @@
         end
 
         @testset "Table Without Data Rows" begin
-            # The line after the column labels ends the ruled area. Hence, it uses the bottom
-            # line design and it does not depend on `horizontal_line_after_data_rows`.
+            # The line after the column labels ends the ruled area. Hence, it uses the
+            # bottom line design and it does not depend on
+            # `horizontal_line_after_data_rows`.
             result = pretty_table(
                 ODSFile,
                 Matrix{Int}(undef, 0, 2);

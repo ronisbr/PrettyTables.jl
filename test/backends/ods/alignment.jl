@@ -108,7 +108,7 @@
             Dict("horizontal" => "left", "wrapText" => "0", "vertical" => "top")
     end
 
-    # == Cell-Level Dynamic Alignment ========================================================
+    # == Cell-Level Dynamic Alignment ======================================================
 
     @testset "Cell-Level Dynamic Alignment" verbose = true begin
         f = pretty_table(

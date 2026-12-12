@@ -17,8 +17,8 @@ PrecompileTools.@setup_workload begin
     table = (a = 1:1:10, b = ["S" for i in 1:10], c = ['C' for i in 1:10])
 
     PrecompileTools.@compile_workload begin
-        # Passing `filename = nothing` keeps the workbook in memory, so the workload does not
-        # touch the file system.
+        # Passing `filename = nothing` keeps the workbook in memory, so the workload does
+        # not touch the file system.
         pretty_table(matrix; backend = :ods, filename = nothing)
 
         pretty_table(

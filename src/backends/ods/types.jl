@@ -78,8 +78,8 @@ highlighters = [
 ```
 
 The following helpers create the decoration from a `Face` of StyledStrings.jl, converted
-with [`ods_decoration`](@ref), from a `Crayon`, converted to the equivalent face, or from the
-keywords of `Face` and `Crayon` (see [`Highlighter`](@ref)):
+with [`ods_decoration`](@ref), from a `Crayon`, converted to the equivalent face, or from
+the keywords of `Face` and `Crayon` (see [`Highlighter`](@ref)):
 
     OdsHighlighter(f::Function, face::Face)
 
@@ -175,8 +175,8 @@ The value of `j` has the same meaning/values (column specifier) as in the data t
 itself.
 
 ODS formatters may be applied in addition to the standard formatters. The standard
-formatters control the literal values written to the spreadsheet while the ODS formatters control
-how LibreOffice Calc displays the literal cell values.
+formatters control the literal values written to the spreadsheet while the ODS formatters
+control how LibreOffice Calc displays the literal cell values.
 
 For example, to apply native number formatting to different columns of a table:
 
@@ -406,9 +406,9 @@ style = OdsTableStyle(
     OdsTableStyle(; kwargs...)
 
 Create a style in which each field can be passed as a keyword. Every keyword also accepts a
-`Face` (or a `Crayon`, converted to the equivalent face), which is converted with [`ods_decoration`](@ref). The keywords
-`first_line_column_label` and `column_label` also accept a vector with one decoration
-(ODS attributes or `Face`) per column.
+`Face` (or a `Crayon`, converted to the equivalent face), which is converted with
+[`ods_decoration`](@ref). The keywords `first_line_column_label` and `column_label` also
+accept a vector with one decoration (ODS attributes or `Face`) per column.
 """
 struct OdsTableStyle{
     TFCL <: Union{Vector{OdsPair}, Vector{Vector{OdsPair}}},

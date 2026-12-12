@@ -166,8 +166,8 @@ function pretty_table(::Type{ODSFile}, @nospecialize(data::Any); kwargs...)
     #
     # NOTE: The overrides must be stripped from the user keywords first and then placed
     # **last**. When keywords are splatted, the rightmost binding wins, so a user-supplied
-    # `filename` used to override the `nothing` here and write a file, contradicting both the
-    # documentation and this comment.
+    # `filename` used to override the `nothing` here and write a file, contradicting both
+    # the documentation and this comment.
     kw = Base.structdiff(NamedTuple(kwargs), NamedTuple{(:filename, :backend)})
 
     return pretty_table(data; kw..., backend = :ods, filename = nothing)

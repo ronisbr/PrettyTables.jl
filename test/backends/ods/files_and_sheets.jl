@@ -88,11 +88,7 @@
         @test f["newsheet"]["A2:B3"] == data
 
         @test_throws ArgumentError pretty_table(
-            data;
-            backend = :ods,
-            filename = "test.ods",
-            sheet = f["newsheet"],
-            mode = "rw",
+            data; backend = :ods, filename = "test.ods", sheet = f["newsheet"], mode = "rw"
         )
     end
 
@@ -110,8 +106,6 @@ end
     result = pretty_table(ODSFile, Matrix{Float64}(undef, 0, 3); anchor_cell = "B3")
     @test result[1]["B3"] == "Col. 1"
 
-    result = pretty_table(
-        ODSFile, Matrix{Float64}(undef, 0, 3); show_column_labels = false
-    )
+    result = pretty_table(ODSFile, Matrix{Float64}(undef, 0, 3); show_column_labels = false)
     @test ismissing(result[1]["A1"])
 end

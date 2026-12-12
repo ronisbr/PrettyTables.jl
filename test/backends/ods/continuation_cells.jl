@@ -14,9 +14,7 @@
         # `data_cell` decoration (an empty `OdsPair` vector), so the rendered font must
         # not contain the `b` (bold) key that `style.row_number_label` would introduce.
         data = reshape(1:9, 3, 3)  # 3 rows, 3 columns
-        result = pretty_table(
-            ODSFile, data; backend = :ods, maximum_number_of_rows = 1
-        )
+        result = pretty_table(ODSFile, data; backend = :ods, maximum_number_of_rows = 1)
 
         # Find the continuation row (the row containing \"⋮\") in column A.
         cont_row = nothing

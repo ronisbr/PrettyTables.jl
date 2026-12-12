@@ -42,8 +42,8 @@ The ODS backend's return value depends on the following combination of keywords:
     `nothing`, no file is created and an in-memory `ODSFile` is returned instead. When a
     string, behavior depends on `mode`.
     (**Default**: `nothing`)
-- `highlighters::Vector{<:AbstractHighlighter}`: Highlighters to apply to the table. For more
-    information, see the section **ODS Highlighters** in the **Extended Help**.
+- `highlighters::Vector{<:AbstractHighlighter}`: Highlighters to apply to the table. For
+    more information, see the section **ODS Highlighters** in the **Extended Help**.
 - `maximum_data_column_widths::Union{Real, AbstractVector{<:Real}}`: Maximum width for each
     data column in characters. A scalar applies to all columns; a vector sets per-column
     maximums.
@@ -82,8 +82,8 @@ A set of highlighters can be passed as a vector of `AbstractHighlighter` to the
 `highlighters` keyword. A highlighter can be an instance of the structure
 [`OdsHighlighter`](@ref), specific to this back end, or of the general
 [`Highlighter`](@ref), which is defined by a `Face` and works with every back end (see
-[Faces](@ref)). The face is converted with [`ods_decoration`](@ref). The structure [`OdsHighlighter`](@ref)
-contains the following two public fields:
+[Faces](@ref)). The face is converted with [`ods_decoration`](@ref). The structure
+[`OdsHighlighter`](@ref) contains the following two public fields:
 
 - `f::Function`: Function with the signature `f(data, i, j)`, which should return `true`
   if the element `(i, j)` in `data` must be highlighted, or `false` otherwise.
@@ -147,8 +147,8 @@ rather than the data table row. The value of `j` has the same meaning/values (co
 specifier) as in the data table itself.
 
 ODS formatters may be applied in addition to the standard formatters. The standard
-formatters control the literal values written to the spreadsheet while the ODS formatters control
-how LibreOffice Calc displays the literal cell values.
+formatters control the literal values written to the spreadsheet while the ODS formatters
+control how LibreOffice Calc displays the literal cell values.
 
 For example, to apply native number formatting to different columns of a table:
 

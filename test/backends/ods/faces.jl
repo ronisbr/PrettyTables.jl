@@ -78,7 +78,8 @@
         @test haskey(ODS.getFont(sheet, "A2").font, "b")
         @test ODS.getFont(sheet, "B2").font["color"] == Dict("rgb" => "FFFF0000")
         # LibreOffice reports no color for the default font.
-        @test get(ODS.getFont(sheet, "A3").font, "color", nothing) != Dict("rgb" => "FFFF0000")
+        @test get(ODS.getFont(sheet, "A3").font, "color", nothing) !=
+            Dict("rgb" => "FFFF0000")
         @test PrettyTables._ods__native_highlighter(h)._decoration ==
             ["bold" => "true", "color" => "FFFF0000"]
 
@@ -108,9 +109,7 @@
 
         # Highlighters of other back ends are not accepted.
         @test_throws ArgumentError pretty_table(
-            ODSFile,
-            matrix;
-            highlighters = [TextHighlighter(f, Face(; foreground = :red))],
+            ODSFile, matrix; highlighters = [TextHighlighter(f, Face(; foreground = :red))]
         )
     end
 
@@ -131,8 +130,8 @@
             @test isnothing(rts.runs[2].atts)
             @test sheet["B2"] == "Blue & <x>"
 
-            # A uniformly styled cell yields a single run, which OpenDocumentSpreadsheets.jl writes as plain
-            # text with a cell-level font.
+            # A uniformly styled cell yields a single run, which OpenDocumentSpreadsheets.jl
+            # writes as plain text with a cell-level font.
             @test sheet["A2"] == "Yellow, Bold"
             @test isnothing(ODS.getRichTextString(sheet, "A2"))
             font = ODS.getFont(sheet, "A2").font
