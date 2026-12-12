@@ -88,14 +88,11 @@ _ods__text_lines(text::ODS.RichTextString) = _ods__text_lines(String(text))
 """
     _ods__multilength(text::AbstractString) -> Number
 
-Return the length of the longest line in the multi-line string `text`. If `text` is not a
-string, returns 0.
+Return the length of the longest line in the multi-line string `text`.
 """
 function _ods__multilength(text::AbstractString)
     return maximum(length, split(text, '\n'); init = 0)
 end
-
-_ods__multilength(::Any) = 0
 
 # See the note in `_ods__text_lines` about rich text strings.
 _ods__multilength(text::ODS.RichTextString) = _ods__multilength(String(text))
