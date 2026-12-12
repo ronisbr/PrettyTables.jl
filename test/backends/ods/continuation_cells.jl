@@ -34,4 +34,18 @@
             @test !haskey(font, "b")
         end
     end
+
+    # == Cropping in Both Directions Yields a ⋱ Cell =======================================
+
+    @testset "Cropping in both directions yields a ⋱ cell" verbose = true begin
+        data = reshape(1:9, 3, 3)
+        result = pretty_table(
+            ODSFile, data; maximum_number_of_rows = 1, maximum_number_of_columns = 1
+        )
+
+        # Column labels, the first data row, and the continuation row.
+        @test result[1]["A3"] == "⋮"
+        @test result[1]["B1"] == "⋯"
+        @test result[1]["B3"] == "⋱"
+    end
 end

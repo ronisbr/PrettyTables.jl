@@ -68,6 +68,7 @@ end
 
 @testset "ODS Back End Tests" verbose = true begin
     include("./backends/ods/alignment.jl")
+    include("./backends/ods/cell_values.jl")
     include("./backends/ods/column_headers.jl")
     include("./backends/ods/continuation_cells.jl")
     include("./backends/ods/faces.jl")

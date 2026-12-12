@@ -59,4 +59,18 @@
     font = ODS.getFont(result[1], "A1").font
     @test haskey(font, "i")
     @test font["color"] == Dict("rgb" => "FFFF0000")
+
+    # == Back End Selection and Unsupported Types ==========================================
+
+    # A native table format selects the ODS back end when `backend = :auto`.
+    @test pretty_table(matrix; table_format = OdsTableFormat()) isa ODSFile
+    @test pretty_table(matrix; style = OdsTableStyle()) isa ODSFile
+
+    @test_throws "does not support a table format of type" pretty_table(
+        matrix; backend = :ods, table_format = TypstTableFormat()
+    )
+
+    @test_throws "does not support a style of type" pretty_table(
+        matrix; backend = :ods, style = TypstTableStyle()
+    )
 end

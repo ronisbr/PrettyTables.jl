@@ -165,6 +165,19 @@ end
     # An unresolvable color falls back to black.
     @test ods_line_style(LineStyle(; color = :default)) ==
         ["style" => "thin", "color" => "Black"]
+
+    # An unset style or width keeps the one of the default border attributes.
+    for default_style in ("dashed", "mediumDashed", "dotted", "double")
+        @test ods_line_style(
+            LineStyle(); default = ["style" => default_style, "color" => "Black"]
+        ) == ["style" => default_style, "color" => "Black"]
+    end
+
+    # Missing keys in the default border attributes fall back to a thin black line.
+    @test ods_line_style(LineStyle(); default = OdsPair[]) ==
+        ["style" => "thin", "color" => "Black"]
+    @test ods_line_style(LineStyle(; width = :thick); default = ["color" => "FF00FF00"]) ==
+        ["style" => "thick", "color" => "FF00FF00"]
 end
 
 @testset "LaTeX Line Style" begin
