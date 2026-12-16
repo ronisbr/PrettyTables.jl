@@ -2,5 +2,8 @@ Manifest.toml
 test/test.html*
 test/test.md*
 test/test.txt*
+# Default output files of Typstry.jl's `render` when it is called from the repository root.
+/input.typ
+/output.pdf
 docs/build/*
 .vscode/settings.json

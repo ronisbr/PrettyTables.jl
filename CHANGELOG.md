@@ -4,6 +4,15 @@ PrettyTables.jl Changelog
 Version 3.6.0
 -------------
 
+- ![Feature][badge-feature] Add the ODS back end (`backend = :ods`), which writes the table
+  to an OpenDocument spreadsheet using
+  [OpenDocumentSpreadsheets.jl](https://github.com/TimG1964/OpenDocumentSpreadsheets.jl).
+  It mirrors the Excel back end: it supports the same keywords, sections, highlighters
+  (`OdsHighlighter`), number formats (`OdsFormatter`), table format (`OdsTableFormat` and
+  `OdsTableBorders`), and table style (`OdsTableStyle`), and the backend-agnostic
+  `TableFormat` and `TableStyle`. The table is written to a new `ODSFile`, to a file when
+  the keyword `filename` is set, or to an existing `Worksheet` passed in the keyword
+  `sheet`. It is also available with `pretty_table(ODSFile, data; kwargs...)`.
 - ![Enhancement][badge-enhancement] The table lines are now selected by a system shared by
   all the back ends, which resolves the line presence fields of any table format once per
   table and selects the line that must be drawn between two rows or after a column. Hence,
