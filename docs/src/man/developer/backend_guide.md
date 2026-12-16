@@ -601,16 +601,16 @@ converted to the native objects. The conversions live in `src/backends/<b>/table
   `ArgumentError` for unsupported types, and converts a [`TableFormat`](@ref) using the
   shared helpers:
 
-```julia
-function _excel__table_format(table_format::TableFormat)
-    def = _DEFAULT_EXCEL_TABLE_FORMAT
+  ```julia
+  function _excel__table_format(table_format::TableFormat)
+      def = _DEFAULT_EXCEL_TABLE_FORMAT
 
-    return ExcelTableFormat(;
-        borders = _table_format_borders(table_format, def.borders, excel_line_style),
-        _table_format_presence_fields(table_format, def)...,
-    )
-end
-```
+      return ExcelTableFormat(;
+          borders = _table_format_borders(table_format, def.borders, excel_line_style),
+          _table_format_presence_fields(table_format, def)...,
+      )
+  end
+  ```
 
   `_table_format_borders` builds the native borders positionally from their field names.
   Hence, every field of the native borders must have the name of a line design field of
