@@ -19,10 +19,16 @@ Base.@nospecializeinfer function _guess_column_labels(
     # the schema is not inferred. Otherwise, the result would be converted, and the conversion
     # is invalidated by methods defined by other packages, such as `convert(::Type{String},
     # ::T)`.
-    if !isnothing(sch)
+    #
+    # A schema can also know the column names but not their types, i.e.,
+    # `Tables.Schema(names, nothing)`. In this case, there are no types to show, exactly as
+    # if there were no schema.
+    sch_types = isnothing(sch) ? nothing : _schema_types(sch)
+
+    if !isnothing(sch_types)
         types = String[]
 
-        for T in _schema_types(sch)
+        for T in sch_types
             push!(types, _compact_type_str(T)::String)
         end
 
@@ -35,9 +41,10 @@ end
 """
     _schema_types(sch::Tables.Schema) -> Any
 
-Return the column types of the Tables.jl schema `sch`. Notice that the property `types` of
-the schema builds the tuple of types using a generator, which is compiled for each schema
-type. Hence, we obtain the types from the type parameter of the schema when it is available.
+Return the column types of the Tables.jl schema `sch`, or `nothing` if the schema does not
+know them. Notice that the property `types` of the schema builds the tuple of types using a
+generator, which is compiled for each schema type. Hence, we obtain the types from the type
+parameter of the schema when it is available.
 """
 function _schema_types(sch::Tables.Schema{names, types}) where {names, types}
     types === nothing && return sch.types
