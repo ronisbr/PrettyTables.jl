@@ -31,9 +31,9 @@ following types are supported:
 
 Data with more than two dimensions is not supported.
 
-`pretty_table` currently supports printing tables for seven backends: text, markdown, html,
-latex, typst, excel, and docx (Word). The desired backend can be set using the `backend`
-keyword argument.
+`pretty_table` currently supports printing tables for eight backends: text, markdown, html,
+latex, typst, excel, docx (Word), and ods (OpenDocument spreadsheet). The desired backend
+can be set using the `backend` keyword argument.
 
 For more information, see the **Extended Help** section.
 
@@ -126,11 +126,11 @@ Source Notes
 The following keywords are related to table configuration and are available in all backends:
 
 - `backend::Symbol`: Backend used to print the table. The available options are `:text`,
-    `:markdown`, `:html`, `:latex`, `:typst`, `:excel`, and `:docx`. If it is `:auto`, the
-    backend is obtained from the type of the keyword `table_format` or, if the latter does
-    not select a backend, from the type of the keyword `style`, falling back to `:text` if
-    none of them is present or if they are the backend-agnostic [`TableFormat`](@ref) and
-    [`TableStyle`](@ref), which do not select a backend.
+    `:markdown`, `:html`, `:latex`, `:typst`, `:excel`, `:docx`, and `:ods`. If it is
+    `:auto`, the backend is obtained from the type of the keyword `table_format` or, if the
+    latter does not select a backend, from the type of the keyword `style`, falling back to
+    `:text` if none of them is present or if they are the backend-agnostic
+    [`TableFormat`](@ref) and [`TableStyle`](@ref), which do not select a backend.
     (**Default**: `:auto`)
 
 ### IOContext Arguments
@@ -299,6 +299,7 @@ following methods:
 - **Typst backend**: `pretty_table_typst_backend`.
 - **Excel backend**: `pretty_table_excel_backend`.
 - **Word backend**: `pretty_table_docx_backend`.
+- **ODS backend**: `pretty_table_ods_backend`.
 
 !!! warning
 

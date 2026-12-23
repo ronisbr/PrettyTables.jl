@@ -104,11 +104,11 @@ The following keywords are related to table configuration and are available in a
 ends:
 
 - `backend::Symbol`: Back end used to print the table. The available options are `:text`,
-  `:markdown`, `:html`, `:latex`, `:typst`, `:excel`, and `:docx`. If it is `:auto`, the
-  back end is obtained from the type of the keyword `table_format` or, if the latter does
-  not select a back end, from the type of the keyword `style`, falling back to `:text` if
-  none of them is present or if they are the backend-agnostic [`TableFormat`](@ref) and
-  [`TableStyle`](@ref), which do not select a back end.
+  `:markdown`, `:html`, `:latex`, `:typst`, `:excel`, `:docx`, and `:ods`. If it is
+  `:auto`, the back end is obtained from the type of the keyword `table_format` or, if the
+  latter does not select a back end, from the type of the keyword `style`, falling back to
+  `:text` if none of them is present or if they are the backend-agnostic
+  [`TableFormat`](@ref) and [`TableStyle`](@ref), which do not select a back end.
   (**Default**: `:auto`)
 
 ### IOContext Arguments
@@ -279,6 +279,7 @@ information, see the corresponding pages:
 - [Typst Backend](@ref)
 - [Excel Backend](@ref)
 - [Word Backend](@ref)
+- [ODS Backend](@ref)
 
 ## Specification of Table Sections
 

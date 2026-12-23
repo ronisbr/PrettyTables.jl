@@ -3,8 +3,8 @@
 ## Package Structure
 
 - Treat `src/PrettyTables.jl` as the module entrypoint. Preserve its include order: load core types and implementation first, keep each backend grouped, load printing-state files after the backends, and include `src/precompile.jl` last.
-- Keep backend implementations under `src/backends/{text,html,latex,markdown,typst,excel,docx}` and put focused backend regressions in the corresponding `test/backends/...` directory.
-- Keep extension code under `ext/`. `PrettyTablesExcelExt` activates with XLSX, `PrettyTablesTypstryExt` activates with Typstry, and `PrettyTablesWriteDocxExt` activates with WriteDocx; all trigger packages belong to the root test target.
+- Keep backend implementations under `src/backends/{text,html,latex,markdown,typst,excel,docx,ods}` and put focused backend regressions in the corresponding `test/backends/...` directory.
+- Keep extension code under `ext/`. `PrettyTablesExcelExt` activates with XLSX, `PrettyTablesTypstryExt` activates with Typstry, `PrettyTablesWriteDocxExt` activates with WriteDocx, and `PrettyTablesOpenDocumentSpreadsheetsExt` activates with OpenDocumentSpreadsheets; all trigger packages belong to the root test target.
 - Use the root `Project.toml` for package and test dependencies. Support Julia 1.10 or newer according to `[compat]`; tests use the root `[extras]` and `[targets]`, and there is no `test/Project.toml`.
 - Build documentation from `docs/`, which has its own `Project.toml` and `make.jl`.
 
@@ -26,7 +26,7 @@
 - Review `src/precompile.jl` when changing common public rendering paths. Keep its representative `pretty_table` workloads current and preserve its redirected-output handling and stdout restoration.
 - Follow `COMMITS.md` when creating commits: keep commits incremental and functional, use an imperative summary under 50 characters without a trailing period, and separate any punctuated body with a blank line.
 - Never change more than one backend in a single commit; split work that spans backends into one commit per backend.
-- Start the summary of a commit that touches only one backend with the backend tag right after the emoji, for example `:bug: [Text] Fix the width of row group labels`. Use `[Text]`, `[HTML]`, `[LaTeX]`, `[Markdown]`, `[Typst]`, `[Excel]`, or `[Word]`. Its source, tests, documentation pages, and extension (`PrettyTablesExcelExt` for Excel, `PrettyTablesTypstryExt` for Typst, `PrettyTablesWriteDocxExt` for Word) all belong to that backend. The tag counts toward the 50-character limit, so drop words it makes redundant, such as "text" in "text columns".
+- Start the summary of a commit that touches only one backend with the backend tag right after the emoji, for example `:bug: [Text] Fix the width of row group labels`. Use `[Text]`, `[HTML]`, `[LaTeX]`, `[Markdown]`, `[Typst]`, `[Excel]`, `[Word]`, or `[ODS]`. Its source, tests, documentation pages, and extension (`PrettyTablesExcelExt` for Excel, `PrettyTablesTypstryExt` for Typst, `PrettyTablesWriteDocxExt` for Word, and `PrettyTablesOpenDocumentSpreadsheetsExt` for ODS) all belong to that backend. The tag counts toward the 50-character limit, so drop words it makes redundant, such as "text" in "text columns".
 
 ## Behavioral Constraints
 

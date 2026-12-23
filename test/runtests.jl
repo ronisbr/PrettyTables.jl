@@ -9,6 +9,8 @@ using StyledStrings
 using Tables
 using XLSX
 import WriteDocx as W
+import OpenDocumentSpreadsheets as ODS
+using OpenDocumentSpreadsheets: ODSFile, openods, readods, writeods
 using Dates
 
 # Force color output for tests to ensure ANSI escape codes are generated.
@@ -62,6 +64,23 @@ end
     include("./backends/docx/faces.jl")
     include("./backends/docx/widths.jl")
     include("./backends/docx/files.jl")
+end
+
+@testset "ODS Back End Tests" verbose = true begin
+    include("./backends/ods/alignment.jl")
+    include("./backends/ods/cell_values.jl")
+    include("./backends/ods/column_headers.jl")
+    include("./backends/ods/continuation_cells.jl")
+    include("./backends/ods/faces.jl")
+    include("./backends/ods/files_and_sheets.jl")
+    include("./backends/ods/fills.jl")
+    include("./backends/ods/formats.jl")
+    include("./backends/ods/generic_table_format.jl")
+    include("./backends/ods/formatters.jl")
+    include("./backends/ods/heights_and_widths.jl")
+    include("./backends/ods/highlighters.jl")
+    include("./backends/ods/merged_cells.jl")
+    include("./backends/ods/styles.jl")
 end
 
 @testset "HTML Back End Tests" verbose = true begin

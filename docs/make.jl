@@ -52,6 +52,10 @@ makedocs(
                 "Word Backend"        => "man/docx/docx_backend.md",
                 "Examples"            => "man/docx/docx_examples.md",
             ],
+            "ODS"                     => Any[
+                "ODS Backend"         => "man/ods/ods_backend.md",
+                "Examples"            => "man/ods/ods_examples.md",
+            ],
         ],
         "Developer Guide"             => Any[
             "Creating a Back End"     => "man/developer/backend_guide.md",

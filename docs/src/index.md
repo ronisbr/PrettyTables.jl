@@ -22,6 +22,7 @@ The same table can be rendered by the following back ends:
 | Typst    | `backend = :typst`    | Typst `table` function                                       |
 | Excel    | `backend = :excel`    | Excel worksheet (requires XLSX.jl)                           |
 | Word     | `backend = :docx`     | Word table (requires WriteDocx.jl)                           |
+| ODS      | `backend = :ods`      | ODS spreadsheet (requires OpenDocumentSpreadsheets.jl)       |
 
 **PrettyTables.jl** allows printing the data together with some table sections, which can
 be modified by the user to obtain the desired output. The sections currently available

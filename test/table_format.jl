@@ -138,6 +138,48 @@ end
         ["style" => "single", "size" => "4", "color" => "000000"]
 end
 
+@testset "ODS Line Style" begin
+    # The full (style × width) matrix.
+    for (kwargs, expected_style) in (
+        ((;), "thin"),
+        ((; width = :medium), "medium"),
+        ((; width = :thick), "thick"),
+        ((; style = :dashed), "dashed"),
+        ((; style = :dashed, width = :medium), "mediumDashed"),
+        ((; style = :dashed, width = :thick), "mediumDashed"),
+        ((; style = :dotted), "dotted"),
+        ((; style = :dotted, width = :thick), "dotted"),
+        ((; style = :double), "double"),
+        ((; style = :double, width = :thick), "double"),
+    )
+        @test ods_line_style(LineStyle(; kwargs...)) ==
+            ["style" => expected_style, "color" => "Black"]
+    end
+
+    @test ods_line_style(LineStyle(; color = 0xff0000)) ==
+        ["style" => "thin", "color" => "FFFF0000"]
+
+    @test ods_line_style(LineStyle(; color = :red)) ==
+        ["style" => "thin", "color" => "FFA51C2C"]
+
+    # An unresolvable color falls back to black.
+    @test ods_line_style(LineStyle(; color = :default)) ==
+        ["style" => "thin", "color" => "Black"]
+
+    # An unset style or width keeps the one of the default border attributes.
+    for default_style in ("dashed", "mediumDashed", "dotted", "double")
+        @test ods_line_style(
+            LineStyle(); default = ["style" => default_style, "color" => "Black"]
+        ) == ["style" => default_style, "color" => "Black"]
+    end
+
+    # Missing keys in the default border attributes fall back to a thin black line.
+    @test ods_line_style(LineStyle(); default = OdsPair[]) ==
+        ["style" => "thin", "color" => "Black"]
+    @test ods_line_style(LineStyle(; width = :thick); default = ["color" => "FF00FF00"]) ==
+        ["style" => "thick", "color" => "FF00FF00"]
+end
+
 @testset "LaTeX Line Style" begin
     @test latex_line_style(LineStyle()) == "\\hline"
     @test latex_line_style(LineStyle(; style = :solid)) == "\\hline"
@@ -159,6 +201,7 @@ end
             (PrettyTables._typst__table_format, TypstTableFormat),
             (PrettyTables._excel__table_format, ExcelTableFormat),
             (PrettyTables._docx__table_format, DocxTableFormat),
+            (PrettyTables._ods__table_format, OdsTableFormat),
         )
             _test_table_format_equal(converter(TableFormat()), T())
         end
@@ -185,6 +228,9 @@ end
 
         dtf = DocxTableFormat()
         @test PrettyTables._docx__table_format(dtf) === dtf
+
+        otf = OdsTableFormat()
+        @test PrettyTables._ods__table_format(otf) === otf
     end
 
     @testset "Single Field Override" begin
@@ -214,6 +260,7 @@ end
             (PrettyTables._typst__table_format, true),
             (PrettyTables._excel__table_format, true),
             (PrettyTables._docx__table_format, true),
+            (PrettyTables._ods__table_format, true),
         )
             ntf = converter(TableFormat())
             @test ntf.horizontal_line_at_merged_column_labels == expected
@@ -236,6 +283,9 @@ end
 
         @test PrettyTables._docx__table_format(tf).borders.middle_line ==
             DocxTableBorders().middle_line
+
+        @test PrettyTables._ods__table_format(tf).borders.middle_line ==
+            OdsTableBorders().middle_line
     end
 
     @testset "Markdown Mapping" begin
@@ -314,6 +364,16 @@ end
                 horizontal_line_between_column_labels = false,
             ),
         )
+
+        # The same applies to the ODS-only field `horizontal_line_between_column_labels`.
+        _test_table_format_equal(
+            PrettyTables._ods__table_format(tf),
+            OdsTableFormat(;
+                @ods__all_horizontal_lines,
+                @ods__all_vertical_lines,
+                horizontal_line_between_column_labels = false,
+            ),
+        )
     end
 
     @testset "No Lines" begin
@@ -355,6 +415,11 @@ end
             PrettyTables._docx__table_format(tf),
             DocxTableFormat(; @docx__no_horizontal_lines, @docx__no_vertical_lines),
         )
+
+        _test_table_format_equal(
+            PrettyTables._ods__table_format(tf),
+            OdsTableFormat(; @ods__no_horizontal_lines, @ods__no_vertical_lines),
+        )
     end
 
     @testset "Merging Overrides" begin
@@ -390,6 +455,7 @@ end
             (PrettyTables._typst__table_style, TypstTableStyle),
             (PrettyTables._excel__table_style, ExcelTableStyle),
             (PrettyTables._docx__table_style, DocxTableStyle),
+            (PrettyTables._ods__table_style, OdsTableStyle),
         )
             _test_table_style_equal(converter(TableStyle()), T())
         end
@@ -416,6 +482,9 @@ end
 
         ds = DocxTableStyle()
         @test PrettyTables._docx__table_style(ds) === ds
+
+        os = OdsTableStyle()
+        @test PrettyTables._ods__table_style(os) === os
     end
 
     @testset "Single Field Override" begin
@@ -429,6 +498,7 @@ end
             (PrettyTables._typst__table_style, TypstTableStyle),
             (PrettyTables._excel__table_style, ExcelTableStyle),
             (PrettyTables._docx__table_style, DocxTableStyle),
+            (PrettyTables._ods__table_style, OdsTableStyle),
         )
             _test_table_style_equal(
                 converter(TableStyle(; row_label = face)), T(; row_label = face)
@@ -487,6 +557,13 @@ end
         LineStyle(; style = :dashed); default = ["style" => "medium", "color" => "Black"]
     ) == ["style" => "mediumDashed", "color" => "Black"]
 
+    @test ods_line_style(
+        LineStyle(; color = :red); default = ["style" => "thick", "color" => "Black"]
+    ) == ["style" => "thick", "color" => "FFA51C2C"]
+    @test ods_line_style(
+        LineStyle(; style = :dashed); default = ["style" => "medium", "color" => "Black"]
+    ) == ["style" => "mediumDashed", "color" => "Black"]
+
     @test docx_line_style(
         LineStyle(; color = :red);
         default = ["style" => "double", "size" => "16", "color" => "000000"],
@@ -511,6 +588,8 @@ end
         ["style" => "thick", "color" => "FFA51C2C"]
     @test PrettyTables._docx__table_format(tf).borders.top_line ==
         ["style" => "single", "size" => "16", "color" => "A51C2C"]
+    @test PrettyTables._ods__table_format(tf).borders.top_line ==
+        ["style" => "thick", "color" => "FFA51C2C"]
 end
 
 @testset "Table Style Validation" begin
@@ -683,6 +762,15 @@ end
         merge(horizontal_none, Dict(:horizontal_line_between_column_labels => false))
     @test _kw((; @docx__all_vertical_lines)) == vertical_all
     @test _kw((; @docx__no_vertical_lines)) == vertical_none
+
+    # == ODS ===============================================================================
+
+    @test _kw((; @ods__all_horizontal_lines)) ==
+        merge(horizontal_all, Dict(:horizontal_line_between_column_labels => true))
+    @test _kw((; @ods__no_horizontal_lines)) ==
+        merge(horizontal_none, Dict(:horizontal_line_between_column_labels => false))
+    @test _kw((; @ods__all_vertical_lines)) == vertical_all
+    @test _kw((; @ods__no_vertical_lines)) == vertical_none
 
     # The keywords can be overridden by the ones that follow the macro.
     tf = TextTableFormat(; @text__no_vertical_lines, vertical_line_at_beginning = true)

@@ -288,6 +288,45 @@ end
     @test excel_decoration(Face(; foreground = :red)) == ["color" => "FFA51C2C"]
 end
 
+@testset "ODS Decoration" begin
+    @test ods_decoration(Face()) == Pair{String, String}[]
+
+    @test ods_decoration(Face(; weight = :bold, foreground = "#ff0000")) ==
+        ["bold" => "true", "color" => "FFFF0000"]
+
+    @test ods_decoration(
+        Face(;
+            font          = "Fira Sans",
+            height        = 125,
+            weight        = :semibold,
+            slant         = :oblique,
+            foreground    = "#ff0000",
+            background    = 0x00ff00,
+            underline     = true,
+            strikethrough = true,
+        ),
+    ) == [
+        "bold"              => "true",
+        "italic"            => "true",
+        "under"             => "single",
+        "strike"            => "true",
+        "name"              => "Fira Sans",
+        "size"              => "13",
+        "color"             => "FFFF0000",
+        "cell_fill_pattern" => "solid",
+        "cell_fill_fgColor" => "FF00FF00",
+    ]
+
+    @test ods_decoration(Face(; height = 120)) == ["size" => "12"]
+    @test ods_decoration(Face(; height = 4)) == ["size" => "1"]
+
+    # The light weights, the default colors, and the unsupported attributes are ignored.
+    @test ods_decoration(
+        Face(; weight = :light, height = 1.5, foreground = :default, inverse = true)
+    ) == Pair{String, String}[]
+    @test ods_decoration(Face(; foreground = :red)) == ["color" => "FFA51C2C"]
+end
+
 @testset "Word Decoration" begin
     @test docx_decoration(Face()) == Pair{String, String}[]
 
@@ -357,6 +396,8 @@ end
         excel_decoration(h._decoration)
     @test PrettyTables._docx__native_highlighter(h)._decoration ==
         docx_decoration(h._decoration)
+    @test PrettyTables._ods__native_highlighter(h)._decoration ==
+        ods_decoration(h._decoration)
 
     hs = AbstractHighlighter[h, TextHighlighter(f, Face())]
     nhs = PrettyTables._text__native_highlighters(hs)
@@ -445,6 +486,11 @@ end
     @test DocxHighlighter(f; bold = true, foreground = :red)._decoration ==
         docx_decoration(face)
 
+    @test OdsHighlighter(f, face)._decoration == ods_decoration(face)
+    @test OdsHighlighter(f, crayon"bold red")._decoration == ods_decoration(face)
+    @test OdsHighlighter(f; bold = true, foreground = :red)._decoration ==
+        ods_decoration(face)
+
     # The table styles of every back end accept a crayon.
     @test HtmlTableStyle(; title = crayon"bold red").title == html_decoration(face)
     @test LatexTableStyle(; title = crayon"bold red").title == latex_decoration(face)
@@ -453,6 +499,7 @@ end
     @test TypstTableStyle(; title = crayon"bold red").title == typst_decoration(face)
     @test ExcelTableStyle(; title = crayon"bold red").title == excel_decoration(face)
     @test DocxTableStyle(; title = crayon"bold red").title == docx_decoration(face)
+    @test OdsTableStyle(; title = crayon"bold red").title == ods_decoration(face)
     @test HtmlTableStyle(; first_line_column_label = [crayon"bold red", face]).first_line_column_label ==
         [html_decoration(face), html_decoration(face)]
 
