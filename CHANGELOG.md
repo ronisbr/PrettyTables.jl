@@ -4,6 +4,9 @@ PrettyTables.jl Changelog
 Version 3.6.0
 -------------
 
+- ![Info][badge-info] The documentation has a new developer guide, "Creating a Back End",
+  which describes how a table reaches a back end, the printing iterator, the table lines,
+  the styles and highlighters, and every file that must be changed to add a back end.
 - ![Enhancement][badge-enhancement] The table lines are now selected by a system shared by
   all the back ends, which resolves the line presence fields of any table format once per
   table and selects the line that must be drawn between two rows or after a column. Hence,
