@@ -470,6 +470,43 @@ end
             @test pretty_table(String, EmptyRowsNoSchema()) == ""
         end
     end
+
+    @testset "Schema Without Column Types" verbose = true begin
+        # A Tables.jl source can return a schema that knows the column names but not
+        # their types, `Tables.Schema(names, nothing)`. It must print exactly like a source
+        # without a schema, with no row of column types.
+
+        struct ColumnsSchemaWithoutTypes
+            names::Vector{Symbol}
+            data::Vector{Any}
+        end
+
+        Tables.istable(::Type{ColumnsSchemaWithoutTypes}) = true
+        Tables.columnaccess(::Type{ColumnsSchemaWithoutTypes}) = true
+        Tables.columns(t::ColumnsSchemaWithoutTypes) = t
+        Tables.columnnames(t::ColumnsSchemaWithoutTypes) = t.names
+        Tables.getcolumn(t::ColumnsSchemaWithoutTypes, i::Int) = t.data[i]
+        Tables.getcolumn(t::ColumnsSchemaWithoutTypes, nm::Symbol) =
+            t.data[findfirst(==(nm), t.names)]
+        Tables.schema(t::ColumnsSchemaWithoutTypes) = Tables.Schema(t.names, nothing)
+
+        expected = """
+┌──────┬─────────┐
+│ ints │ strings │
+├──────┼─────────┤
+│    1 │       a │
+│    2 │       b │
+│    3 │       c │
+└──────┴─────────┘
+"""
+
+        table = ColumnsSchemaWithoutTypes(
+            [:ints, :strings],
+            Any[[1, 2, 3], ["a", "b", "c"]]
+        )
+
+        @test pretty_table(String, table) == expected
+    end
 end
 
 @testset "Tables With Arbitrary Axes" verbose = true begin
