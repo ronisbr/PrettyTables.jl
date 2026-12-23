@@ -200,3 +200,5 @@ pretty_table(
 - [Table Format and Style](man/table_format.md): how to configure the table lines and the
   decoration of each section once for every back end.
 - The pages in **Back Ends**: the options specific to each back end and some examples.
+- [Creating a Back End](man/developer/backend_guide.md): for contributors, how the back
+  ends are implemented and every step required to add a new one.
